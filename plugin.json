@@ -1,0 +1,27 @@
+{
+  "name": "quota-guard",
+  "displayName": "Quota Guard",
+  "version": "1.1.1",
+  "description": "Pre-invocation quota protection hook for Antigravity: blocks stale >150K cache-miss turns and >200K tiered-price turns before billing, with 5-minute intentional resend bypass and configurable thresholds.",
+  "logo": "assets/logo.svg",
+  "author": {
+    "name": "SoftSky (441777523)",
+    "url": "https://github.com/441777523"
+  },
+  "homepage": "https://github.com/441777523/agy-quota-guard",
+  "repository": "https://github.com/441777523/agy-quota-guard",
+  "license": "MIT",
+  "keywords": [
+    "antigravity",
+    "quota",
+    "cost-control",
+    "prompt-cache",
+    "hook",
+    "pre-invocation"
+  ],
+  "suggestedPrompts": [
+    "Explain why Quota Guard blocked my last message",
+    "Tune Quota Guard thresholds via quota-guard.config.json",
+    "Check current conversation token usage before continuing"
+  ]
+}

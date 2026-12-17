@@ -1,0 +1,9 @@
+{
+  "highCtxTokens": 150000,
+  "hugeCtxTokens": 200000,
+  "cacheTtlSec": 300,
+  "hydrogenWarnTokens": 100000,
+  "bypassWindowMs": 300000,
+  "warnCooldownMs": 600000,
+  "transcriptTailBytes": 524288
+}
