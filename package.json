@@ -1,0 +1,41 @@
+{
+  "name": "agy-quota-guard",
+  "version": "1.1.1",
+  "description": "Pre-invocation zero-cost quota protection plugin for Antigravity: blocks stale >150K cache-miss turns and >200K tiered-price turns before billing, with 5-minute resend bypass.",
+  "type": "module",
+  "license": "MIT",
+  "author": "SoftSky (441777523)",
+  "homepage": "https://github.com/441777523/agy-quota-guard",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/441777523/agy-quota-guard.git"
+  },
+  "bugs": {
+    "url": "https://github.com/441777523/agy-quota-guard/issues"
+  },
+  "keywords": [
+    "antigravity",
+    "antigravity-plugin",
+    "quota",
+    "prompt-cache",
+    "hook",
+    "cost-control"
+  ],
+  "files": [
+    "plugin.json",
+    "hooks.json",
+    "assets/",
+    "hooks/quota-guard.mjs",
+    "hooks/quota-guard.config.example.json",
+    "README.md",
+    "README_EN.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "test": "node --test tests/quota-guard.test.mjs"
+  }
+}
