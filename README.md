@@ -9,7 +9,7 @@
 *零第三方依赖 · 跨平台（Windows / macOS / Linux）· 毫秒级检测 · 5 分钟二次重发自动放行*
 
 <p>
-  <a href="https://wool.softsky.site/?sort=new"><img src="https://img.shields.io/badge/SoftSky%20%E5%85%A8%E7%90%83%E7%BE%8A%E6%AF%9B%E7%BD%91-7500%2B%20%E5%85%8D%E8%B4%B9%20AI%2F%E4%BA%91%E8%B5%84%E6%BA%90-ff6b00?style=flat-square&logo=cloudflare&logoColor=white" alt="SoftSky 全球 AI & 云全免费资源雷达" /></a>
+  <a href="https://wool.softsky.site/?sort=new"><img src="https://img.shields.io/badge/SoftSky%20%E5%85%A8%E7%90%83%E7%BE%8A%E6%AF%9B%E7%BD%91-19200%2B%20%E5%85%8D%E8%B4%B9%20AI%2F%E4%BA%91%E8%B5%84%E6%BA%90-ff6b00?style=flat-square&logo=cloudflare&logoColor=white" alt="SoftSky 全球 AI & 云全免费资源雷达" /></a>
   <a href="https://www.npmjs.com/package/agy-quota-guard"><img src="https://img.shields.io/npm/v/agy-quota-guard?style=flat-square&logo=npm&label=npm&color=007ec6" alt="npm" /></a>
   <a href="https://github.com/441777523/agy-quota-guard/releases"><img src="https://img.shields.io/github/v/release/441777523/agy-quota-guard?style=flat-square&color=f59e0b" alt="Release" /></a>
   <a href="./LICENSE"><img src="https://img.shields.io/github/license/441777523/agy-quota-guard?style=flat-square&color=16a34a" alt="License" /></a>
@@ -27,7 +27,7 @@
 
 > [!TIP]
 > ### 🔥 站长力荐 · 全球免费 AI & 云资源雷达：[**https://wool.softsky.site/?sort=new**](https://wool.softsky.site/?sort=new)
-> 实时聚合全球 **7,500+** 条有效免费 AI 大模型 API、免绑卡额度、免费生图生视频、永久免费 VPS / GPU、纯净住宅 IP 与域名资源，每 10 分钟自动巡检去重！👉 立即白嫖：[**wool.softsky.site**](https://wool.softsky.site/?sort=new) ｜ 开源雷达仓：[**441777523/softsky-ai-free-radar**](https://github.com/441777523/softsky-ai-free-radar)
+> 实时聚合全球 **19,200+** 条有效免费 AI 大模型 API、免绑卡额度、免费生图生视频、永久免费 VPS / GPU、纯净住宅 IP 与域名资源，每 10 分钟自动巡检去重！👉 立即白嫖：[**wool.softsky.site**](https://wool.softsky.site/?sort=new) ｜ 开源雷达仓：[**441777523/softsky-ai-free-radar**](https://github.com/441777523/softsky-ai-free-radar)
 
 ## 为什么需要 Quota Guard？
 

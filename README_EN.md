@@ -9,7 +9,7 @@
 *Zero dependencies · Cross-platform (Windows / macOS / Linux) · <10ms tail-read · 5-minute intentional resend bypass*
 
 <p>
-  <a href="https://wool.softsky.site/?sort=new"><img src="https://img.shields.io/badge/SoftSky%20Free%20AI%20Radar-7500%2B%20Free%20APIs%20%26%20Cloud-ff6b00?style=flat-square&logo=cloudflare&logoColor=white" alt="SoftSky Global Free AI & Cloud Resource Radar" /></a>
+  <a href="https://wool.softsky.site/?sort=new"><img src="https://img.shields.io/badge/SoftSky%20Free%20AI%20Radar-19200%2B%20Free%20APIs%20%26%20Cloud-ff6b00?style=flat-square&logo=cloudflare&logoColor=white" alt="SoftSky Global Free AI & Cloud Resource Radar" /></a>
   <a href="https://www.npmjs.com/package/agy-quota-guard"><img src="https://img.shields.io/npm/v/agy-quota-guard?style=flat-square&logo=npm&label=npm&color=007ec6" alt="npm" /></a>
   <a href="https://github.com/441777523/agy-quota-guard/releases"><img src="https://img.shields.io/github/v/release/441777523/agy-quota-guard?style=flat-square&color=f59e0b" alt="Release" /></a>
   <a href="./LICENSE"><img src="https://img.shields.io/github/license/441777523/agy-quota-guard?style=flat-square&color=16a34a" alt="License" /></a>
@@ -26,7 +26,7 @@
 
 > [!TIP]
 > ### 🔥 Featured Companion Site · Global Free AI & Cloud Resource Radar: [**https://wool.softsky.site/?sort=new**](https://wool.softsky.site/?sort=new)
-> Live-curated directory of **7,500+** verified free LLM APIs, no-card credits, free image/video generators, forever-free VPS/GPUs, residential IPs & domains — auto-updated every 10 minutes!
+> Live-curated directory of **19,200+** verified free LLM APIs, no-card credits, free image/video generators, forever-free VPS/GPUs, residential IPs & domains — auto-updated every 10 minutes!
 
 ## Why Quota Guard?
 
