@@ -9,9 +9,10 @@ import { fileURLToPath } from "node:url";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const HOOK_SCRIPT = path.resolve(__dirname, "..", "hooks", "quota-guard.mjs");
 
-function runHook(payload) {
+function runHook(payload, extraEnv = {}) {
   const res = spawnSync(process.execPath, ["--no-warnings", HOOK_SCRIPT], {
     input: typeof payload === "string" ? payload : JSON.stringify(payload),
+    env: { ...process.env, ...extraEnv },
     encoding: "utf8",
     timeout: 5000
   });
@@ -111,5 +112,43 @@ test("blocks >200K warm conversation before billing", () => {
     assert.match(res.injectSteps[0].errorMessage.userMessage, /215K/);
   } finally {
     fs.rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test("rejects path-traversal conversationId safely", () => {
+  assert.deepEqual(runHook({ conversationId: "../outside", invocationNum: 0, lastUserInput: "hi" }), {});
+  assert.deepEqual(runHook({ conversationId: "bad/slash", invocationNum: 0, lastUserInput: "hi" }), {});
+});
+
+test("honors GEMINI_HOME when resolving brain fallback transcript", () => {
+  const fakeGemHome = fs.mkdtempSync(path.join(os.tmpdir(), "qg-gemhome-"));
+  try {
+    const convId = "conv_gemhome_1";
+    const logDir = path.join(fakeGemHome, "antigravity", "brain", convId, ".system_generated", "logs");
+    fs.mkdirSync(logDir, { recursive: true });
+    fs.writeFileSync(
+      path.join(logDir, "transcript.jsonl"),
+      JSON.stringify({
+        type: "PLANNER_RESPONSE",
+        input_tokens: 210000,
+        cache_read_tokens: 5000,
+        model: "gemini-4-neon-medium",
+        created_at: new Date(Date.now() - 10_000).toISOString()
+      }) + "\n",
+      "utf8"
+    );
+    const stateSandbox = fs.mkdtempSync(path.join(os.tmpdir(), "qg-state-"));
+    try {
+      const res = runHook(
+        { conversationId: convId, invocationNum: 0, artifactDirectoryPath: stateSandbox, lastUserInput: "go" },
+        { GEMINI_HOME: fakeGemHome }
+      );
+      assert.equal(res.terminationBehavior, "terminate");
+      assert.match(res.injectSteps[0].errorMessage.userMessage, /215K/);
+    } finally {
+      fs.rmSync(stateSandbox, { recursive: true, force: true });
+    }
+  } finally {
+    fs.rmSync(fakeGemHome, { recursive: true, force: true });
   }
 });

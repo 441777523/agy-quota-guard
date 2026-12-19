@@ -1,5 +1,9 @@
 # Changelog
 
+## [1.1.2] - 2026-12-19
+- **Honor `GEMINI_HOME` in hook runtime**: `quota-guard.mjs` now resolves `activity_logs.db` and `brain/` from `process.env.GEMINI_HOME` when set, matching `hooks.json`.
+- **Conversation ID sanitization & atomic state writes**: Strictly validate `conversationId` against path traversal and write `.quota_guard_state.json` atomically via temp-file rename (`6/6` unit tests).
+
 ## [1.1.1] - 2026-12-17
 - **Portable cross-platform `hooks.json`**: Replaced hardcoded user paths with dynamic `PLUGIN_ROOT` / `AGY_PLUGIN_ROOT` / `GEMINI_HOME` / `os.homedir()` resolution.
 - **Safe tail-read**: Switched `Buffer.allocUnsafe` to `Buffer.alloc` + `bytesRead` slicing in `readLastFromTranscript`.

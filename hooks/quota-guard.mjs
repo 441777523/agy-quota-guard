@@ -11,9 +11,12 @@ try {
 }
 
 const HOME_DIR = os.homedir();
+const GEMINI_ROOT = process.env.GEMINI_HOME
+  ? path.resolve(process.env.GEMINI_HOME)
+  : path.join(HOME_DIR, '.gemini');
 const HOOK_DIR = path.dirname(fileURLToPath(import.meta.url));
-const DB_PATH = path.join(HOME_DIR, '.gemini', 'antigravity', 'activity_logs.db');
-const BRAIN_DIR = path.join(HOME_DIR, '.gemini', 'antigravity', 'brain');
+const DB_PATH = path.join(GEMINI_ROOT, 'antigravity', 'activity_logs.db');
+const BRAIN_DIR = path.join(GEMINI_ROOT, 'antigravity', 'brain');
 const FALLBACK_STATE_PATH = path.join(HOOK_DIR, '.quota-guard-state.json');
 const CONFIG_PATH = path.join(HOOK_DIR, 'quota-guard.config.json');
 
@@ -82,7 +85,9 @@ function saveState(statePath, state) {
       const latest = Math.max(v?.lastBlockedAt || 0, v?.lastWarnedAt || 0, v?.lastBypassedAt || 0);
       if (latest < cutoff) delete state[k];
     }
-    fs.writeFileSync(statePath, JSON.stringify(state, null, 2), 'utf8');
+    const tmpPath = `${statePath}.${process.pid}.tmp`;
+    fs.writeFileSync(tmpPath, JSON.stringify(state, null, 2), 'utf8');
+    fs.renameSync(tmpPath, statePath);
   } catch {}
 }
 
@@ -158,8 +163,8 @@ function main() {
     return out({});
   }
 
-  const convId = payload.conversationId;
-  if (!convId) {
+  const convId = typeof payload.conversationId === 'string' ? payload.conversationId.trim() : '';
+  if (!convId || !/^[A-Za-z0-9_-]{1,128}$/.test(convId)) {
     return out({});
   }
 

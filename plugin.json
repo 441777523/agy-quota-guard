@@ -1,7 +1,7 @@
 {
   "name": "quota-guard",
   "displayName": "Quota Guard",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "description": "Pre-invocation quota protection hook for Antigravity: blocks stale >150K cache-miss turns and >200K tiered-price turns before billing, with 5-minute intentional resend bypass and configurable thresholds.",
   "logo": "assets/logo.svg",
   "author": {
